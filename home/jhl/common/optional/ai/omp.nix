@@ -84,17 +84,14 @@ let
       separator = "pipe";
       # Only the box composer draws a context line.
       contextLine = "off";
-      leftSegments = ["vim" "model" "mode" "path" "git" "pr" "subagents"];
+      leftSegments = ["vim" "mode" "model" "hostname" "session_name" "git" "pr" "subagents"];
       # Most important first: segments that overflow are dropped from the end.
-      rightSegments = ["context_pct" "cost" "token_rate" "token_in" "token_out" "cache_hit" "time_spent" "session_name"];
-      segmentOptions = {
-        path.maxLength = 60;
-        git = {
-          showBranch = true;
-          showStaged = true;
-          showUnstaged = true;
-          showUntracked = false;
-        };
+      rightSegments = ["context_pct" "token_rate" "token_in" "token_out" "cache_hit" "time_spent"];
+      segmentOptions.git = {
+        showBranch = true;
+        showStaged = true;
+        showUnstaged = true;
+        showUntracked = false;
       };
       sessionAccent = true;
       showHookStatus = true;
@@ -177,6 +174,15 @@ in {
         ".omp/agent/models.yml".source = yaml.generate "omp-models.yml" {
           providers = lib.mapAttrs (_: toProvider) active;
         };
+
+        # Automatic session titles. omp rejects titles over 80 characters; the
+        # 10-character limit is enforced only by this prompt.
+        ".omp/agent/TITLE_SYSTEM.md".text = ''
+          Generate a session name of at most 10 characters.
+          Use lowercase letters, digits and hyphens only. No spaces.
+          Output only the name.
+          If the message has no concrete task, output exactly `none`.
+        '';
       }
       # NotchNotch's omp plugin (pinned input). Only the Macs run the app. The
       # extension posts turn ends; the manifest directory registers the plugin
