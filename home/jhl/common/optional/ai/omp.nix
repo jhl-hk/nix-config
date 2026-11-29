@@ -93,24 +93,46 @@ let
         showUnstaged = true;
         showUntracked = false;
       };
-      sessionAccent = true;
+      # Off: hostname renders in the plain text colour, session_name in accent.
+      sessionAccent = false;
       showHookStatus = true;
     };
-
     # Nerd Font icons: Ghostty bundles them; Maple Mono (Zed's terminal) does
     # not, so they show as fallback glyphs there.
     symbolPreset = "nerd";
     composer.shape = "rail";
     # omp picks theme.light on a light terminal background.
     theme = {
-      dark = "dark-poimandres";
-      light = "light-poimandres";
+      dark = "jhl-dark";
+      light = "jhl-light";
     };
   };
 
   yaml = pkgs.formats.yaml {};
   overlayFile = ".omp/agent/nix.yml";
   mcpJsonPath = "${config.home.homeDirectory}/.omp/agent/mcp.json";
+  # Poimandres palettes from omp's bundled themes, pinned to the omp release.
+  ompDefaultThemes = pkgs.fetchurl {
+    url = "https://raw.githubusercontent.com/can1357/oh-my-pi/v19.3.0/packages/tui/src/theme/data/defaults.json";
+    hash = "sha256-YEUITCrXIyaT+82sk/tyz+bv4CZj/hV4XXwrCoLxMUM=";
+  };
+  # Status line colours that differ from poimandres, so each segment has its own hue.
+  themeOverrides = {
+    dark = {
+      statusLineModel = "poimandresBrightYellow";
+      statusLineGitClean = "poimandresLightBlue";
+    };
+    light = {
+      statusLineModel = "poimandresBrightYellow";
+      statusLineGitClean = "poimandresLowerBlue";
+    };
+  };
+  mkTheme = variant:
+    pkgs.runCommand "omp-theme-jhl-${variant}.json" {} ''
+      ${pkgs.jq}/bin/jq --argjson o ${lib.escapeShellArg (builtins.toJSON themeOverrides.${variant})} \
+        '."${variant}-poimandres" | .name = "jhl-${variant}" | .colors += $o' \
+        ${ompDefaultThemes} > $out
+    '';
 
   mergeMcp = pkgs.writeText "merge-omp-mcp.py" ''
     import json, os, sys, tempfile
@@ -183,6 +205,9 @@ in {
           Output only the name.
           If the message has no concrete task, output exactly `none`.
         '';
+
+        ".omp/agent/themes/jhl-dark.json".source = mkTheme "dark";
+        ".omp/agent/themes/jhl-light.json".source = mkTheme "light";
       }
       # NotchNotch's omp plugin (pinned input). Only the Macs run the app. The
       # extension posts turn ends; the manifest directory registers the plugin
