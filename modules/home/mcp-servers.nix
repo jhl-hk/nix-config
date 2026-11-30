@@ -20,11 +20,12 @@
       };
     });
     default = {
-      passport-admin.url = "https://passport-api.jianyuelab.net/account/admin/mcp";
+      jyl-passport.url = "https://passport-api.jianyuelab.net/account/admin/mcp";
       cloudflare-api.url = "https://mcp.cloudflare.com/mcp";
-      uptime.url = "https://status.jianyuelab.net/mcp";
-      memory.url = "https://memory.jianyuelab.co/mcp";
+      jyl-uptime.url = "https://status.jianyuelab.net/mcp";
+      jyl-memory.url = "https://memory.jianyuelab.co/mcp";
       google-workspace.url = "https://workspacemcp.googleapis.com/mcp/v1";
+      jyl-docs.url = "https://docs.jyl.as/mcp";
     };
     description = "Remote MCP servers, keyed by the name each tool shows.";
   };
