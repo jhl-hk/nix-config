@@ -27,4 +27,5 @@
   # Only this machine has a YubiKey 5C Nano plugged in ("ykmini"); the others
   # use the resident sk key.
   sshKeys.primary = "id_ykmini";
+  sshKeys.order = ["id_shared" "id_ykmini" "id_ed25519_sk_rk" "id_yk5c"];
 }

@@ -18,7 +18,7 @@
 #
 #############################################################
 let
-  keys = [config.sshKeys.primary] ++ config.sshKeys.extra;
+  keys = config.sshKeys.order;
 in {
   # Public half of the shared key. The private half is decrypted by sops:
   # hosts/common/core/darwin/ssh-shared-key.nix on the Macs,

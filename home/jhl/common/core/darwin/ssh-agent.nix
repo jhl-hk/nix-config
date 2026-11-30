@@ -15,7 +15,7 @@
 #
 #############################################################
 let
-  keys = [config.sshKeys.primary] ++ config.sshKeys.extra;
+  keys = config.sshKeys.order;
 
   # Build a **single line** before interpolating. A multi-line interpolation
   # wrecks the indentation of the whole zsh block: Nix de-indents '' strings by

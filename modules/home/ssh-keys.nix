@@ -1,4 +1,8 @@
-{lib, ...}:
+{
+  config,
+  lib,
+  ...
+}:
 #############################################################
 #
 #  SSH key selection
@@ -28,6 +32,13 @@
       type = lib.types.listOf lib.types.str;
       default = ["id_yk5c" "id_shared"];
       description = "Extra key filenames to add to ssh-agent / IdentityFile.";
+    };
+
+    order = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [config.sshKeys.primary] ++ config.sshKeys.extra;
+      defaultText = lib.literalExpression "[config.sshKeys.primary] ++ config.sshKeys.extra";
+      description = "Key filenames in IdentityFile / ssh-agent load order.";
     };
   };
 }
