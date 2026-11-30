@@ -442,4 +442,4 @@ Other skill sources in `skills.nix`:
 | Source | Mechanism |
 |---|---|
 | `jianyuelab-docs` input (`<repo>/skills`) | scanned; edits need push + `nix flake update jianyuelab-docs` |
-| `~/Documents/Dev/JianyueLab/skills` | live symlinks made by `home.activation.liveSkills`; new directories need a switch |
+| `~/Documents/Dev/JianyueLab/6005-agent-skills/skills` | live symlinks made by `home.activation.liveSkills`; new directories need a switch |

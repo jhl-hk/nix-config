@@ -41,7 +41,7 @@ let
 
   targets = [".agents/skills"];
 
-  liveSkillsDir = "${config.home.homeDirectory}/Documents/Dev/JianyueLab/skills";
+  liveSkillsDir = "${config.home.homeDirectory}/Documents/Dev/JianyueLab/6005-agent-skills/skills";
 in {
   config.home.file = lib.listToAttrs (lib.concatMap (target:
     lib.mapAttrsToList (name: source: lib.nameValuePair "${target}/${name}" {inherit source;}) deployed)
