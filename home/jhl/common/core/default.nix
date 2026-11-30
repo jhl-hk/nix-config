@@ -1,5 +1,6 @@
 {
   lib,
+  pkgs,
   hostSpec,
   ...
 }:
@@ -22,6 +23,27 @@ let
     if hostSpec.isDarwin
     then "darwin"
     else "linux";
+
+  flakeDir = "${hostSpec.home}/Documents/nix-src/nix-config";
+
+  # sysnew [--no-commit]: rebuild, then commit everything unless --no-commit.
+  # A script, not an alias, so it can take a flag.
+  sysnew = pkgs.writeShellScriptBin "sysnew" ''
+    set -euo pipefail
+    commit=1
+    for arg in "$@"; do
+      case "$arg" in
+        --no-commit) commit=0 ;;
+        *) echo "usage: sysnew [--no-commit]" >&2; exit 2 ;;
+      esac
+    done
+    cd ${flakeDir}
+    just rebuild
+    if [ "$commit" = 1 ]; then
+      git add .
+      git diff --cached --quiet || git commit -m "update(new): $(date +%Y%m%d-%H%M%S)"
+    fi
+  '';
 in {
   imports = [
     # Option-providing home modules, auto-scanned
@@ -55,6 +77,8 @@ in {
   ];
 
   home = {
+    packages = [sysnew];
+
     username = hostSpec.username;
     homeDirectory = hostSpec.home;
     stateVersion = "26.05";
@@ -80,12 +104,7 @@ in {
     # (modules/home-environment.nix), so declaring them once here is what keeps
     # bash and zsh from drifting apart -- which is exactly what happened to the
     # repo path below when it was written out by hand in two places.
-    shellAliases = let
-      # This used to be hard-coded as ~/Documents/nix-config, which broke all
-      # three aliases once the repo moved under nix-src/.
-      flakeDir = "${hostSpec.home}/Documents/nix-src/nix-config";
-    in {
-      sysnew = "cd ${flakeDir} && just rebuild && git add . && { git diff --cached --quiet || git commit -m \"update(new): $(date +%Y%m%d-%H%M%S)\"; } && cd -";
+    shellAliases = {
       sysup = "cd ${flakeDir} && just update && cd -";
       syscl = "cd ${flakeDir} && just clean && cd -";
     };

@@ -37,7 +37,7 @@ default:
 rebuild: rebuild-pre && rebuild-post
     scripts/rebuild.sh switch
 
-# Alias for rebuild; the sysnew alias in zsh uses rebuild
+# Alias for rebuild; the sysnew script uses rebuild
 switch: rebuild
 
 # Build without switching

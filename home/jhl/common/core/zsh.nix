@@ -30,7 +30,8 @@
 #  home-manager feeds one option to both shells and duplicating them would let
 #  the two drift:
 #
-#    sysnew / sysup / syscl   -> home.shellAliases     in ./default.nix
+#    sysup / syscl            -> home.shellAliases     in ./default.nix
+#    sysnew                   -> home.packages script  in ./default.nix
 #    SOPS_AGE_KEY_FILE        -> home.sessionVariables in ./default.nix
 #
 #############################################################

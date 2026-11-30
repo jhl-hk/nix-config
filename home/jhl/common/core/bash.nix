@@ -24,7 +24,8 @@
 #  copies home.shellAliases into both shells' own shellAliases option, and
 #  hm-session-vars.sh is sourced by both, so ./default.nix declares each once:
 #
-#    sysnew / sysup / syscl   home.shellAliases
+#    sysup / syscl            home.shellAliases
+#    sysnew                   home.packages (script)
 #    SOPS_AGE_KEY_FILE        home.sessionVariables
 #
 #  starship and zoxide hook themselves in the same way. Their enableBash-
