@@ -18,6 +18,8 @@
 
     # Needs hosts/common/optional/darwin/omniwm.nix on the system side.
     ./common/optional/desktop/omniwm.nix
+    # Needs hosts/common/optional/darwin/firefox.nix on the system side.
+    ./common/optional/desktop/firefox.nix
 
     # Bash + flyline. zsh stays the login shell; this only affects `bash`.
     # Needs hosts/common/optional/darwin/flyline.nix on the system side.

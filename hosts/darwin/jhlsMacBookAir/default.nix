@@ -11,6 +11,7 @@
     "hosts/common/optional/darwin/wakatime.nix"
     "hosts/common/optional/darwin/stay-awake.nix"
     "hosts/common/optional/darwin/ssh-server.nix"
+    "hosts/common/optional/darwin/firefox.nix"
   ];
 
   hostSpec = {

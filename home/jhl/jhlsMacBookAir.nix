@@ -11,5 +11,7 @@
   # applications that are not there.
   imports = [
     ./common/core
+    # Needs hosts/common/optional/darwin/firefox.nix on the system side.
+    ./common/optional/desktop/firefox.nix
   ];
 }
