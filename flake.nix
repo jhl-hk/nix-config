@@ -59,12 +59,12 @@
     # same one that makes `just check` need SSH auth to github.com on every
     # machine.
     #
-    # Pinned by flake.lock: editing a SKILL.md in ../../Dev/JianyueLab/Docs
+    # Pinned by flake.lock: editing a SKILL.md in ../../Dev/JianyueLab/6006-docs/Docs
     # changes nothing until it is pushed and re-locked with
     # `nix flake update jianyuelab-docs`.
     #
     # JianyueLab/skills is not an input. home/jhl/common/core/skills.nix links
-    # it live from the local checkout at ~/Documents/Dev/JianyueLab/skills.
+    # it live from the local checkout at ~/Documents/Dev/JianyueLab/6005-agent-skills/skills.
     #
     # Docs carries the whole knowledge base because
     # skills/jianyuelab-docs/docs is a git symlink (mode 120000) to ../../docs
