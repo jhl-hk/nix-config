@@ -39,6 +39,8 @@
 #  plus anything another module adds, e.g. blender-mcp.nix) is merged into
 #  ~/.omp/agent/mcp.json by name. omp writes that file too (`/mcp add`), so
 #  it is not linked from the store; entries added there by hand survive.
+#  The names nix wrote last are kept in $XDG_STATE_HOME/omp-nix/mcp-servers.json;
+#  a name dropped or renamed here is removed from mcp.json on the next switch.
 #
 #############################################################
 let
@@ -111,6 +113,7 @@ let
   yaml = pkgs.formats.yaml {};
   overlayFile = ".omp/agent/nix.yml";
   mcpJsonPath = "${config.home.homeDirectory}/.omp/agent/mcp.json";
+  mcpStatePath = "${config.xdg.stateHome}/omp-nix/mcp-servers.json";
   # Poimandres palettes from omp's bundled themes, pinned to the omp release.
   ompDefaultThemes = pkgs.fetchurl {
     url = "https://raw.githubusercontent.com/can1357/oh-my-pi/v19.3.0/packages/tui/src/theme/data/defaults.json";
@@ -137,19 +140,32 @@ let
   mergeMcp = pkgs.writeText "merge-omp-mcp.py" ''
     import json, os, sys, tempfile
 
-    path, servers = sys.argv[1], json.loads(sys.argv[2])
-    try:
-        with open(path, encoding="utf-8") as f:
-            data = json.load(f)
-    except FileNotFoundError:
-        data = {}
-    data["mcpServers"] = {**data.get("mcpServers", {}), **servers}
+    path, state_path, servers = sys.argv[1], sys.argv[2], json.loads(sys.argv[3])
 
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".mcp.json.")
-    with os.fdopen(fd, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2)
-    os.replace(tmp, path)
+    def read_json(p, default):
+        try:
+            with open(p, encoding="utf-8") as f:
+                return json.load(f)
+        except FileNotFoundError:
+            return default
+
+    def write_json(p, value):
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=os.path.dirname(p), prefix=".tmp.")
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(value, f, indent=2)
+        os.replace(tmp, p)
+
+    data = read_json(path, {})
+    previous = set(read_json(state_path, []))
+    kept = {
+        name: server for name, server in data.get("mcpServers", {}).items()
+        if name in servers or name not in previous
+    }
+    data["mcpServers"] = {**kept, **servers}
+
+    write_json(path, data)
+    write_json(state_path, sorted(servers))
   '';
 in {
   options.omp.mcpServers = lib.mkOption {
@@ -171,6 +187,7 @@ in {
         echo "omp.nix: would merge MCP servers into ${mcpJsonPath}"
       elif ! ${pkgs.python3}/bin/python3 -I ${mergeMcp} \
         ${lib.escapeShellArg mcpJsonPath} \
+        ${lib.escapeShellArg mcpStatePath} \
         ${lib.escapeShellArg (builtins.toJSON config.omp.mcpServers)}; then
         echo "omp.nix: MCP merge failed, left ${mcpJsonPath} untouched" >&2
       fi
