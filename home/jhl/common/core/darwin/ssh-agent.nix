@@ -61,15 +61,22 @@ in {
       chmod 600 "$SSH_AUTH_SOCK"
     }
 
-    # Lazy key loading: only add them the first time they are actually needed.
-    # Called by the ssh function in ../vim.nix.
+    # Lazy key loading: add each configured key the agent does not hold yet.
+    # Called by the ssh function in ../vim.nix. Checked per key, not "agent
+    # has any key": AddKeysToAgent (../ssh.nix) adds only the key that
+    # authenticated, so a bare non-empty test would leave the rest unloaded
+    # and unforwarded.
     _ssh_prepare() {
-      $NIX_SSH_ADD -l >/dev/null 2>&1 && return
+      local loaded fp
+      loaded="$($NIX_SSH_ADD -l 2>/dev/null)"
 
       local keys=( ${keyList} )
 
       for key in "''${keys[@]}"; do
-        [ -f "$key" ] && $NIX_SSH_ADD "$key" 2>/dev/null
+        [ -f "$key" ] || continue
+        fp="$(ssh-keygen -lf "$key.pub" 2>/dev/null | awk '{print $2}')"
+        [ -n "$fp" ] && [[ "$loaded" == *"$fp"* ]] && continue
+        $NIX_SSH_ADD "$key" 2>/dev/null
       done
     }
 
