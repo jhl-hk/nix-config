@@ -13,7 +13,6 @@
     ./common/optional/editors/zed.nix
     ./common/optional/editors/typora.nix
     ./common/optional/ai/omp.nix
-    ./common/optional/ai/opencode.nix
     # Needs hosts/common/optional/darwin/blender.nix on the system side.
     ./common/optional/ai/blender-mcp.nix
 
