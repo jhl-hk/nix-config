@@ -222,11 +222,11 @@
     "tally": {
       "flake": false,
       "locked": {
-        "lastModified": 1796145635,
-        "narHash": "sha256-3BYGCxAY8+fhSqQSb0nv/r6uHz011Je7IqQv0AKpiDs=",
+        "lastModified": 1796146422,
+        "narHash": "sha256-Y2zoMqUWI6+JAWIThRPnZcPHbSrbxveyLFOWONyCpK0=",
         "owner": "jhl-hk",
         "repo": "tally",
-        "rev": "cf2a30eecbb7650097960dab12d0ceaaa1e78a0a",
+        "rev": "01cc804148e3a507c5afc2973eebce8692167ce3",
         "type": "github"
       },
       "original": {
