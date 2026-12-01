@@ -13,6 +13,7 @@
     "hosts/common/optional/common/llm.nix"
     "hosts/common/optional/darwin/cloudflare.nix"
     "hosts/common/optional/darwin/wakatime.nix"
+    "hosts/common/optional/darwin/tally.nix"
   ];
 
   hostSpec = {

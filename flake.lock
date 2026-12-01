@@ -105,10 +105,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1796033606,
-        "narHash": "sha256-slv6FcBRCL0VH6UzwGFffGa0rUdSmh4HxlzC9stafjs=",
+        "lastModified": 1796145924,
+        "narHash": "sha256-JmnasVmZ3mcywPN7pDJagxSLnPBD0zhqGxyDU/JE1VU=",
         "ref": "main",
-        "rev": "8d92834daed1dbf03b9323f58d5a2b0999590991",
+        "rev": "5a98004307d0b8ff3ce1075a71edd8e413adc19a",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/jhl-hk/nix-secrets.git"
@@ -195,6 +195,7 @@
         "notchnotch": "notchnotch",
         "notchnotch-agents": "notchnotch-agents",
         "sops-nix": "sops-nix",
+        "tally": "tally",
         "wakatime-omp": "wakatime-omp"
       }
     },
@@ -215,6 +216,22 @@
       "original": {
         "owner": "Mic92",
         "repo": "sops-nix",
+        "type": "github"
+      }
+    },
+    "tally": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796145635,
+        "narHash": "sha256-3BYGCxAY8+fhSqQSb0nv/r6uHz011Je7IqQv0AKpiDs=",
+        "owner": "jhl-hk",
+        "repo": "tally",
+        "rev": "cf2a30eecbb7650097960dab12d0ceaaa1e78a0a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jhl-hk",
+        "repo": "tally",
         "type": "github"
       }
     },

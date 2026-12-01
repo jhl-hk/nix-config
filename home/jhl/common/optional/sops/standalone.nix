@@ -42,6 +42,7 @@ in {
       "llm/api_key" = {};
       "cloudflare/api_token" = {};
       "wakatime/api_key" = {};
+      "tally/token" = {};
       "tea/token" = {};
       # Counterpart of hosts/common/core/darwin/ssh-shared-key.nix.
       "ssh/id_shared" = {
@@ -55,6 +56,7 @@ in {
   llm.providers.JianyueLab.apiKeyFile = lib.mkForce (secret "llm/api_key");
   cloudflare.apiTokenFile = lib.mkForce (secret "cloudflare/api_token");
   wakatime.apiKeyFile = lib.mkForce (secret "wakatime/api_key");
+  tally.tokenFile = lib.mkForce (secret "tally/token");
 
   home.packages = [pkgs.forgejo-cli];
 

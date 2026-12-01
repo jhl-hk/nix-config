@@ -106,6 +106,13 @@
       url = "https://github.com/JianyueLab-Org/notch/releases/download/v27.2.0/NotchNotchAgents-27.2.0.zip";
       flake = false;
     };
+
+    # tally: omp usage analytics (jhl-hk/tally). The extension is built from
+    # source by home/jhl/common/optional/ai/tally.nix and pinned by flake.lock.
+    tally = {
+      url = "github:jhl-hk/tally";
+      flake = false;
+    };
   };
 
   outputs = inputs @ {

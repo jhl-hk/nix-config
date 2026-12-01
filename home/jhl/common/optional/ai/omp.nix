@@ -168,6 +168,8 @@ let
     write_json(state_path, sorted(servers))
   '';
 in {
+  imports = [./tally.nix];
+
   options.omp.mcpServers = lib.mkOption {
     type = lib.types.attrsOf (lib.types.attrsOf lib.types.anything);
     default = {};

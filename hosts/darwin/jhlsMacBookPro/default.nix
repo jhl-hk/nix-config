@@ -20,6 +20,7 @@
     "hosts/common/optional/common/llm.nix"
     "hosts/common/optional/darwin/cloudflare.nix"
     "hosts/common/optional/darwin/wakatime.nix"
+    "hosts/common/optional/darwin/tally.nix"
 
     # Installs the library only. The `enable -f` that makes it do anything
     # is in home/jhl/common/optional/shell/flyline.nix -- keep the pair.
