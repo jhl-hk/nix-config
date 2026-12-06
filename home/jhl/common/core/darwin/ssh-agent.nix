@@ -31,14 +31,17 @@ in {
 
   # Start the Homebrew agent at login and point launchd's SSH_AUTH_SOCK at it,
   # so GUI apps (Rex, editors) use it instead of Apple's agent, which cannot
-  # sign with security keys.
+  # sign with security keys. All configured keys are loaded at start: GUI apps
+  # never run _ssh_prepare, and AddKeysToAgent adds only the key that
+  # authenticated. A key file missing at login (/run/secrets not yet written)
+  # is skipped; _ssh_prepare adds it later.
   launchd.agents.ssh-agent = {
     enable = true;
     config = {
       ProgramArguments = [
         "/bin/sh"
         "-c"
-        ''sock="$HOME/.ssh/ssh-agent.sock"; rm -f "$sock"; /bin/launchctl setenv SSH_AUTH_SOCK "$sock"; exec /opt/homebrew/bin/ssh-agent -D -a "$sock"''
+        ''sock="$HOME/.ssh/ssh-agent.sock"; rm -f "$sock"; /bin/launchctl setenv SSH_AUTH_SOCK "$sock"; /opt/homebrew/bin/ssh-agent -D -a "$sock" & pid=$!; trap 'kill $pid; exit' TERM INT; while [ ! -S "$sock" ]; do sleep 0.1; done; for k in ${keyList}; do [ -f "$k" ] && SSH_AUTH_SOCK="$sock" /opt/homebrew/bin/ssh-add "$k" </dev/null; done; wait $pid''
       ];
       RunAtLoad = true;
       KeepAlive = true;
