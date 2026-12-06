@@ -54,6 +54,7 @@
       "winbox" # Router management
       "yubico-authenticator" # YubiKey authenticator
       "wakatime"
+      "rex-app"
 
       # Editors
       "cursor"
