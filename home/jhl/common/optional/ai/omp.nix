@@ -103,6 +103,8 @@ let
     # not, so they show as fallback glyphs there.
     symbolPreset = "nerd";
     composer.shape = "rail";
+    # No icon + code prefix ("ICON CODE: name") on generated or /rename titles.
+    title.icons = "boring";
     # omp picks theme.light on a light terminal background.
     theme = {
       dark = "jhl-dark";
