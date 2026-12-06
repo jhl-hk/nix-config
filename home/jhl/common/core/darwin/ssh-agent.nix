@@ -29,6 +29,22 @@ in {
     DISPLAY = ":0";
   };
 
+  # Start the Homebrew agent at login and point launchd's SSH_AUTH_SOCK at it,
+  # so GUI apps (Rex, editors) use it instead of Apple's agent, which cannot
+  # sign with security keys.
+  launchd.agents.ssh-agent = {
+    enable = true;
+    config = {
+      ProgramArguments = [
+        "/bin/sh"
+        "-c"
+        ''sock="$HOME/.ssh/ssh-agent.sock"; rm -f "$sock"; /bin/launchctl setenv SSH_AUTH_SOCK "$sock"; exec /opt/homebrew/bin/ssh-agent -D -a "$sock"''
+      ];
+      RunAtLoad = true;
+      KeepAlive = true;
+    };
+  };
+
   programs.zsh.initContent = lib.mkAfter ''
     export PATH="$HOME/.local/bin:$PATH"
 
