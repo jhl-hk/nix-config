@@ -40,4 +40,6 @@
 
   # omniconfig + kubeconfig. Cluster admin happens only on this machine.
   darwinOmni.enable = true;
+
+  darwinHomebrew.casks = ["rex-app"];
 }
