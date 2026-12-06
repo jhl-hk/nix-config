@@ -30,4 +30,25 @@
   # use the resident sk key.
   sshKeys.primary = "id_ykmini";
   sshKeys.order = ["id_shared" "id_ykmini" "id_ed25519_sk_rk" "id_yk5c"];
+
+  # Forward the Homebrew agent to Rex terminals on TokyoDesktop (default
+  # session). Rex is installed by hosts/darwin/jhlsMacBookPro; the remote side
+  # keeps the socket via home/jhl/common/core/linux.nix.
+  launchd.agents.rex-forward-ssh-agent = {
+    enable = true;
+    config = {
+      ProgramArguments = [
+        "/opt/homebrew/bin/rex"
+        "forward"
+        "ssh-agent"
+        "-S"
+        "TokyoDesktop"
+        "--agent"
+        "/Users/jhl/.ssh/ssh-agent.sock"
+      ];
+      RunAtLoad = true;
+      KeepAlive = true;
+      ThrottleInterval = 30;
+    };
+  };
 }
