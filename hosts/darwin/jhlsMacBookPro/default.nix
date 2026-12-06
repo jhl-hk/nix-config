@@ -1,4 +1,8 @@
-{lib, ...}:
+{
+  config,
+  lib,
+  ...
+}:
 #############################################################
 #
 #  jhlsMacBookPro -- MacBook Pro
@@ -42,4 +46,11 @@
   darwinOmni.enable = true;
 
   darwinHomebrew.casks = ["rex-app"];
+
+  # Rex uses the Homebrew agent started by launchd
+  # (home/jhl/common/core/darwin/ssh-agent.nix).
+  system.defaults.CustomUserPreferences."com.superlogical.rex" = {
+    "Workspace.sshAgentChoice" = "custom";
+    "Workspace.sshAgentCustomPath" = "/Users/${config.system.primaryUser}/.ssh/ssh-agent.sock";
+  };
 }
