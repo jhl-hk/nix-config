@@ -43,6 +43,10 @@ in {
         "-c"
         ''sock="$HOME/.ssh/ssh-agent.sock"; rm -f "$sock"; /bin/launchctl setenv SSH_AUTH_SOCK "$sock"; /opt/homebrew/bin/ssh-agent -D -a "$sock" & pid=$!; trap 'kill $pid; exit' TERM INT; while [ ! -S "$sock" ]; do sleep 0.1; done; for k in ${keyList}; do [ -f "$k" ] && SSH_AUTH_SOCK="$sock" /opt/homebrew/bin/ssh-add "$k" </dev/null; done; wait $pid''
       ];
+      # The agent shows the touch prompt only with both set in its own env.
+      EnvironmentVariables = {
+        inherit (config.home.sessionVariables) SSH_ASKPASS DISPLAY;
+      };
       RunAtLoad = true;
       KeepAlive = true;
     };
