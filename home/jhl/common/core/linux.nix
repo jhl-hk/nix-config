@@ -85,6 +85,13 @@
     Install.WantedBy = lib.mkForce ["graphical-session.target"];
   };
 
+  # A Rex terminal carries its own SSH_AUTH_SOCK, which `rex forward ssh-agent`
+  # points at the client's agent. Rex terminals have no SSH_CONNECTION, so the
+  # guard above would replace it with the local agent; keep it when REX_SESSION
+  # is set. zsh defaults to the bash value. mkForce: services.ssh-agent sets
+  # this at normal priority.
+  sshAuthSock.initialization.bash = lib.mkForce ''[ -n "$REX_SESSION" ] || export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent"'';
+
   fonts.fontconfig.enable = true;
 
   # Han unification: pick the right orthography per language.
