@@ -79,6 +79,7 @@
       "zoom"
       "whatsapp"
       "wechatwork"
+      "thunderbird" # Mail client
 
       # Browsers
       "google-chrome"
