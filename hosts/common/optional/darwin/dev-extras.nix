@@ -46,7 +46,7 @@
       "mole" # Disk cleaner
       "awscli" # AWS CLI
       "rclone"
-      "cloudflare-wrangler" # Cloudflare Workers/R2 CLI
+      "wrangler" # Cloudflare Workers/R2 CLI
 
       # oh-my-pi, the coding agent. Config: home/jhl/common/optional/ai/omp.nix,
       # imported by the same two hosts. `omp update` detects the brew install
