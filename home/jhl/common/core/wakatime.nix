@@ -32,12 +32,17 @@
 #
 #  -- What managing it costs ---------------------------------------------
 #
-#  home.file is a read-only symlink into the store, so every write path into
-#  this file is now closed: `wakatime-cli --config-write`, and Zed's extension
-#  when it wants to store an API key you typed into the UI. Both would fail
-#  with EACCES rather than silently -- add the setting here and rebuild
-#  instead. This is the trade-off the README's "read-only store symlink" trap
-#  describes, taken deliberately.
+#  home.file is a read-only symlink into the store, so `wakatime-cli
+#  --config-write` and Zed's extension fail with EACCES -- add the setting
+#  here and rebuild instead.
+#
+#  The WakaTime menu-bar app does not fail: saving its Settings window
+#  replaces the symlink with a regular file carrying `api_key = <field>`.
+#  The app ignores api_key_vault_cmd, so that field reads empty, and any
+#  non-empty api_key wins over the vault command (wakatime-cli then logs
+#  "invalid api key format" for every heartbeat). Never save that window.
+#  force = true lets the next rebuild overwrite the stray file instead of
+#  aborting on the backup collision.
 #
 #  Runtime state is unaffected: wakatime-cli keeps that in ~/.wakatime/
 #  (wakatime-internal.cfg, offline_heartbeats.bdb, wakatime.log), all still
@@ -55,15 +60,18 @@
 
   config.home.packages = [pkgs.unstable.wakatime-cli];
 
-  config.home.file.".wakatime.cfg".source = (pkgs.formats.ini {}).generate "wakatime.cfg" {
-    settings = {
-      # sh -c is what runs this, and stdout is TrimSpace'd (loadAPIKey in
-      # wakatime-cli's pkg/params/params.go), so an absolute path plus the
-      # trailing newline of a decrypted file are both fine.
-      #
-      # Deliberately no api_key next to it: loadAPIKey returns that first and
-      # only falls through to the vault command when it is empty.
-      api_key_vault_cmd = "/bin/cat ${config.wakatime.apiKeyFile}";
+  config.home.file.".wakatime.cfg" = {
+    force = true;
+    source = (pkgs.formats.ini {}).generate "wakatime.cfg" {
+      settings = {
+        # sh -c is what runs this, and stdout is TrimSpace'd (loadAPIKey in
+        # wakatime-cli's pkg/params/params.go), so an absolute path plus the
+        # trailing newline of a decrypted file are both fine.
+        #
+        # Deliberately no api_key next to it: loadAPIKey returns that first and
+        # only falls through to the vault command when it is empty.
+        api_key_vault_cmd = "/bin/cat ${config.wakatime.apiKeyFile}";
+      };
     };
   };
 }
