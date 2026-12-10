@@ -94,7 +94,7 @@ AGENTS.md § Testing & QA (including its silent failure modes) and the secret ru
 | "nix-darwin 26.05 with Nixpkgs 26.11" | Darwin hosts need `darwinLib` (from `nixpkgs-darwin`), not the unstable `lib`. |
 | Homebrew ahead of Nix, or Xcode git wins | `environment.systemPath` needs `lib.mkOrder 1100`; not plain, not `mkAfter`. See `architecture.md`. |
 | Generated file keeps source indentation | A `${...}` at column 0 inside `''` stops de-indent; build a single-line value (`home/jhl/common/core/darwin/ssh-agent.nix`). |
-| Darwin eval fails on `group` | Gate Linux-only attrs: `lib.optionalAttrs pkgs.stdenv.isLinux { group = "wheel"; }`. |
+| Darwin eval fails on `group` | Gate Linux-only attrs: `lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux { group = "wheel"; }`. |
 | Host can't override a shared value | `lib.mkDefault` in shared layers, plain assignment in host files; `mkForce` in a shared file is a smell. |
 | Home module reads `config.hostSpec` | Destructure `{ hostSpec, ... }`; `modules/common` is not imported into HM. |
 | Module reads `inputs.nix-secrets.<x>` | Read `config.hostSpec.<x>`. Only `"${inputs.nix-secrets}/secrets/<file>.yaml"` as `sopsFile` (and `agents/AGENTS.md` as a source) may name the input. |

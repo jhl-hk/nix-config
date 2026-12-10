@@ -22,7 +22,7 @@
 #
 #############################################################
 {
-  home.packages = lib.optionals pkgs.stdenv.isLinux [pkgs.nerd-fonts.symbols-only];
+  home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [pkgs.nerd-fonts.symbols-only];
 
   programs.yazi = {
     enable = true;
@@ -30,7 +30,7 @@
     enableBashIntegration = true;
     shellWrapperName = "y";
 
-    extraPackages = lib.optionals pkgs.stdenv.isLinux [pkgs.wl-clipboard];
+    extraPackages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [pkgs.wl-clipboard];
 
     settings = {
       mgr.show_hidden = true;

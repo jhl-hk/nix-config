@@ -150,7 +150,7 @@ modifications = _final: prev: {
   foo = prev.foo.overrideAttrs (old: { patches = old.patches ++ [ ./fix.patch ]; });
 };
 
-linuxModifications = _final: prev: prev.lib.optionalAttrs prev.stdenv.isLinux {
+linuxModifications = _final: prev: prev.lib.optionalAttrs prev.stdenv.hostPlatform.isLinux {
   bar = _final.unstable.bar;
 };
 ```
@@ -398,7 +398,7 @@ sops.secrets = {
 No dedicated tooling; mirror `jhl`.
 
 1. Copy `hosts/common/users/jhl/` to `hosts/common/users/<new>/` with the same `default.nix` / `darwin.nix` / `nixos.nix` split. `hosts/common/core/default.nix` must import both `"hosts/common/users/<new>"` and `"hosts/common/users/<new>/${platform}.nix"`.
-2. Gate Linux-only attrs: `lib.optionalAttrs pkgs.stdenv.isLinux { group = "wheel"; }`.
+2. Gate Linux-only attrs: `lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux { group = "wheel"; }`.
 3. Copy `home/jhl/` to `home/<new>/`, keeping `common/core/{default,darwin,linux}.nix` and the needed `common/optional/` subtrees.
 4. `hostSpec.username` is one value set in `hosts/common/core/host-spec.nix`. Multi-user needs that generalised; flag it to the user.
 

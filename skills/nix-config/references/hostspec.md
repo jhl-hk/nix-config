@@ -34,7 +34,7 @@ If the `nix-secrets` input cannot resolve, evaluation dies at the `inherit` with
 | `userFullName` | `str` | none (required) | `inherit` from nix-secrets | Real name for git `user.name`, GPG uids, mail From. |
 | `domain` | `str` | none (required) | `inherit` from nix-secrets | Apex domain for FQDNs. |
 | `email` | `attrsOf str` | none (required) | `inherit` from nix-secrets | Project-defined keys; `nix/personal.nix` currently exposes `user`. |
-| `home` | `str` | `/home/<u>` on Linux, `/Users/<u>` on Darwin | module default | Evaluated lazily inside the submodule, so the `pkgs.stdenv.isLinux` branch here is safe. |
+| `home` | `str` | `/home/<u>` on Linux, `/Users/<u>` on Darwin | module default | Evaluated lazily inside the submodule, so the `pkgs.stdenv.hostPlatform.isLinux` branch here is safe. |
 | `sshAllowedSigners` | `listOf str` | `[ ]` | `inherit` from nix-secrets | One line per element; rendered into `~/.ssh/allowed_signers` for git signature verification. A `listOf`, which is why it needs a declared option rather than the `attrsOf str` freeform escape hatch. |
 
 ## Options: data from nix-secrets
@@ -56,7 +56,7 @@ All `bool`. Defaults are tuned so a new host needs the fewest overrides. Flags w
 
 | option | default | consumed today? | semantics |
 |---|---|---|---|
-| `isDarwin` | `false` | **yes** | Set from the `isDarwin` specialArg in core. Read where `pkgs.stdenv.isDarwin` would risk infinite recursion, and by `home/jhl/common/core/default.nix` to pick `./${platform}.nix`. Note `flake.nix` also passes a *separate* top-level `isDarwin` specialArg; they agree but are distinct bindings. |
+| `isDarwin` | `false` | **yes** | Set from the `isDarwin` specialArg in core. Read where `pkgs.stdenv.hostPlatform.isDarwin` would risk infinite recursion, and by `home/jhl/common/core/default.nix` to pick `./${platform}.nix`. Note `flake.nix` also passes a *separate* top-level `isDarwin` specialArg; they agree but are distinct bindings. |
 | `isMobile` | `false` | no | Laptop-shaped host. `true` on jhlsMacBookPro, jhlsMacBookAir, jhlsRogZephyrus. For future power-management / backlight modules. |
 | `isMinimal` | `false` | no | Installer/recovery; intended to skip home-manager. |
 | `isProduction` | `true` | no | Daily driver vs sandbox; intended to gate noisy debug services. |
