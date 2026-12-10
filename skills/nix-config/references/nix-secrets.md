@@ -97,7 +97,7 @@ Linked read-only to `~/.omp/agent/AGENTS.md` by `home/jhl/common/core/agent-inst
 
 ## .sops.yaml
 
-One anchor per host under `keys.users`; one creation rule (`secrets/[^/]+\.yaml$`) lists all six:
+One anchor per host under `keys.users`; one creation rule (`secrets/[^/]+\.yaml$`) lists all five:
 
 | Anchor | Key |
 |---|---|
@@ -106,7 +106,6 @@ One anchor per host under `keys.users`; one creation rule (`secrets/[^/]+\.yaml$
 | `&jhlsRogZephyrus` | own key |
 | `&jhlsTokyoDesktop` | own key |
 | `&SeandeMac-Studio` | own key |
-| `&DevEnv` | own key |
 
 - Each machine decrypts with the user age key at `~/.config/sops/age/keys.txt`; no host SSH keys are used.
 - Every file has the same recipients: `shared.yaml` vs `<HostName>.yaml` is organisation, not a permission boundary.
