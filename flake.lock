@@ -105,10 +105,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1796631040,
-        "narHash": "sha256-H9q9d9CYzK7OQX4NWEUDXzTYTCcRg2NawxwcHDyUQ3Q=",
+        "lastModified": 1796863847,
+        "narHash": "sha256-tz+odnvEEznq8Gt9yGIZLd9GLMNDQSUhzwxXOOuDnPI=",
         "ref": "main",
-        "rev": "8ee88b17b81b1467f7a05bf9433fb134ec89e7be",
+        "rev": "7e6251c66f1a2f4d2c29a1991ea36ca2bf3325f2",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/jhl-hk/nix-secrets.git"

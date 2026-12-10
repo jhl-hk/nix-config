@@ -308,7 +308,7 @@ Run `just rebuild` on that machine. `scripts/rebuild.sh` resolves `hosts/home/$(
 
 ## Recipe 7c: add a NixOS host
 
-Pattern source: `hosts/nixos/DevEnv/`, `home/jhl/DevEnv.nix`. Output `nixosConfigurations.<Name>`, built by `mkNixosHost` with `home-manager-unstable.nixosModules.home-manager`, `x86_64-linux`.
+Output `nixosConfigurations.<Name>`, built by `mkNixosHost` with `home-manager-unstable.nixosModules.home-manager`, `x86_64-linux`. The last NixOS host (`hosts/nixos/DevEnv/`, `home/jhl/DevEnv.nix`) is in git history.
 
 ```nix
 # hosts/nixos/<Name>/default.nix

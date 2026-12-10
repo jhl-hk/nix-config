@@ -60,13 +60,13 @@ All `bool`. Defaults are tuned so a new host needs the fewest overrides. Flags w
 | `isMobile` | `false` | no | Laptop-shaped host. `true` on jhlsMacBookPro, jhlsMacBookAir, jhlsRogZephyrus. For future power-management / backlight modules. |
 | `isMinimal` | `false` | no | Installer/recovery; intended to skip home-manager. |
 | `isProduction` | `true` | no | Daily driver vs sandbox; intended to gate noisy debug services. |
-| `isServer` | `false` | no | Headless; intended to disable desktop, login manager, audio. `true` on DevEnv. |
+| `isServer` | `false` | no | Headless; intended to disable desktop, login manager, audio. |
 | `isWork` | `false` | no | Requires `work` non-empty (asserted). |
 | `useYubikey` | `false` | no | Intended for pam-u2f / gpg-agent-ssh / udev. Note the actual YubiKey handling today runs through `sshKeys.primary`, not this flag. |
 | `voiceCoding` | `false` | no | talon/cursorless stack. |
 | `isAutoStyled` | `false` | no | stylix-driven theming. |
 | `useNeovimTerminal` | `false` | no | Embedded nvim terminal instead of a terminal launcher binding. |
-| `useWindowManager` | `true` | no | `false` on DevEnv; set `false` on servers / pure-tty hosts. |
+| `useWindowManager` | `true` | no | Set `false` on servers / pure-tty hosts. |
 | `useAtticCache` | `true` | no | LAN attic substituter. No attic cache exists yet. |
 | `hdr` | `false` | no | HDR-capable compositor settings. |
 | `loadUserAgeKey` | `false` | no | Load a user-scoped age key in addition to a host key. Currently moot — sops uses the user age key unconditionally (`sops.age.keyFile`). |

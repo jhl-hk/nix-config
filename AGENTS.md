@@ -2,13 +2,13 @@
 
 ## Project Overview
 
-A Nix flake for one user (`jhl`) across six machines on three lanes. Private data comes from the sibling `../nix-secrets`, a locked flake input.
+A Nix flake for one user (`jhl`) across five machines on three lanes. Private data comes from the sibling `../nix-secrets`, a locked flake input.
 
 | Lane | Host dir | Flake output | Machines |
 |---|---|---|---|
 | nix-darwin | `hosts/darwin/<Host>/` | `darwinConfigurations.<Host>` | `jhlsMacBookPro`, `jhlsMacBookAir`, `SeandeMac-Studio` |
 | standalone home-manager | `hosts/home/<Host>/` | `homeConfigurations."jhl@<Host>"` | `jhlsRogZephyrus`, `jhlsTokyoDesktop` |
-| NixOS | `hosts/nixos/<Host>/` | `nixosConfigurations.<Host>` | `DevEnv` |
+| NixOS | `hosts/nixos/<Host>/` | `nixosConfigurations.<Host>` | none |
 
 Load the `nix-config` skill (`skills/nix-config/SKILL.md`) for any task here. Its `references/` hold the recipes (`recipes.md`), commands (`commands.md`), architecture (`architecture.md`), hostSpec fields (`hostspec.md`) and secrets rules (`nix-secrets.md`). `CLAUDE.md` only points here.
 
@@ -68,7 +68,7 @@ just rebuild-trace      # with --show-trace
 just rebuild-full       # rebuild, then check
 just check              # nix flake check --all-systems; builds only the native lane. THE gate (no CI)
 just fmt                # nix fmt (alejandra)
-just deploy DevEnv      # remote NixOS deploy via nixos-rebuild-ng
+just deploy HOST        # remote NixOS deploy via nixos-rebuild-ng
 just update             # flake update (+ brew on macOS)
 just update-nix-secrets # pull ../nix-secrets and bump its lock
 just diff               # git diff excluding flake.lock

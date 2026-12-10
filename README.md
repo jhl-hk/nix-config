@@ -1,16 +1,16 @@
 # nix-config
 
-jhl's nix-darwin + NixOS + home-manager flake. Six machines, one user (`jhl`):
+jhl's nix-darwin + NixOS + home-manager flake. Five machines, one user (`jhl`):
 
 | Lane | Host directory | Flake output | Machines |
 |---|---|---|---|
 | nix-darwin | `hosts/darwin/` | `darwinConfigurations.<Host>` | `jhlsMacBookPro`, `jhlsMacBookAir`, `SeandeMac-Studio` |
 | standalone home-manager | `hosts/home/` | `homeConfigurations.jhl@<Host>` | `jhlsRogZephyrus`, `jhlsTokyoDesktop` |
-| NixOS | `hosts/nixos/` | `nixosConfigurations.<Host>` | `DevEnv` |
+| NixOS | `hosts/nixos/` | `nixosConfigurations.<Host>` | none |
 
 The standalone lane is nix running on top of a distro that owns the system. It has a home configuration and **no system configuration**: no `hosts/common/core`, no `hosts/common/optional`, no `environment.systemPackages`. Root-level concerns stay with the distro's package manager. Secrets come from home-manager sops (`home/jhl/common/optional/sops/standalone.nix`). `jhlsRogZephyrus` and `jhlsTokyoDesktop` live here.
 
-`DevEnv` is a NixOS machine with the full system lane (`hosts/common/core/nixos.nix`, `hosts/common/optional/nixos/`), deployed with `just deploy DevEnv`.
+The NixOS lane has no machines. A host added there gets the full system lane (`hosts/common/core/nixos.nix`, `hosts/common/optional/nixos/`) and is deployed with `just deploy HOST`.
 
 Private data lives in the sibling [`../nix-secrets`](https://github.com/jhl-hk/nix-secrets) (private) and is pulled in as a flake input.
 
