@@ -54,12 +54,10 @@
       "wakatime"
 
       # Editors
-      # Office apps one by one: the microsoft-office suite cask always
-      # installs OneNote too, with no way to leave it out.
-      "microsoft-word"
-      "microsoft-excel"
-      "microsoft-powerpoint"
-      "microsoft-outlook"
+      # Office: ArtCraft word processor, spreadsheet and presentations
+      "wordcraft"
+      "gridcraft"
+      "deckcraft"
       "typora" # Markdown editor
       "zed" # Code editor
       "mactex"
