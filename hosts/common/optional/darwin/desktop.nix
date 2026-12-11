@@ -44,19 +44,16 @@
 
       # Development Tools
       "1password"
-      "arduino-ide"
       "etcher"
       "rustdesk"
       "stats" # System status monitor
       "sublime-text" # Text editor
-      "termius" # SSH client
       "wireshark-app"
       "winbox" # Router management
       "yubico-authenticator" # YubiKey authenticator
       "wakatime"
 
       # Editors
-      "grok-build-app" # Cursor, renamed upstream
       # Office apps one by one: the microsoft-office suite cask always
       # installs OneNote too, with no way to leave it out.
       "microsoft-word"
@@ -72,20 +69,14 @@
       "discord"
       "element" # Matrix client
       "qq"
-      "teamspeak-client"
       "telegram"
-      "voov-meeting"
       "wechat"
       "zoom"
-      "whatsapp"
       "wechatwork"
       "thunderbird" # Mail client
 
       # Browsers
       "google-chrome"
-
-      "google-drive"
-      "windows-app"
 
       # Media & games
       "spotify"
@@ -96,8 +87,6 @@
       "grammarly-desktop"
 
       "notion" # Documentation
-      "notion-calendar"
-      "clash-verge-rev"
 
       "jianyuelab/tap/notchnotch" # Notch panel; `brew upgrade` (sysup) keeps it current
     ];
@@ -108,8 +97,6 @@
     # uninstall the app.
     masApps = {
       # "Yubico Authenticator" = 1497506650;  # YubiKey Auth App
-      "Infuse" = 1136220934; # Video Player
-      "Apple Configurator" = 1037126344;
       "Xcode" = 497799835;
       "Line" = 539883307;
       "Texifier - LaTeX Editor" = 458866234;
