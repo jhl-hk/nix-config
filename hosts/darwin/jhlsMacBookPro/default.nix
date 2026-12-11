@@ -16,7 +16,6 @@
     "hosts/common/optional/darwin/desktop.nix"
     "hosts/common/optional/darwin/firefox.nix"
     "hosts/common/optional/darwin/dev-extras.nix"
-    "hosts/common/optional/darwin/steam.nix"
     "hosts/common/optional/darwin/obs.nix"
     "hosts/common/optional/darwin/omniwm.nix"
     "hosts/common/optional/darwin/blender.nix"

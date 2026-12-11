@@ -58,30 +58,20 @@ in {
     # ===== SSH Agent Management - Performance Optimized =====
 
     NIX_SSH_ADD="/opt/homebrew/bin/ssh-add"
-    NIX_SSH_AGENT="/opt/homebrew/bin/ssh-agent"
 
     # Fixed socket path: survives restarts and is reachable by root too
     NIX_SSH_SOCK="$HOME/.ssh/ssh-agent.sock"
 
+    # launchd (launchd.agents.ssh-agent above) is the only owner of the agent.
+    # The shell never deletes the socket or starts an agent: a busy agent (a
+    # sign waiting on a security-key touch or PIN) fills its listen backlog,
+    # macOS then refuses connections, `ssh-add -l` exits 2, and a shell-side
+    # restart would orphan the agent holding the keys. A missing socket means
+    # the launchd agent is gone; kickstart restarts it.
     _ssh_agent_start() {
       SSH_AUTH_SOCK="$NIX_SSH_SOCK"
       export SSH_AUTH_SOCK
-
-      if [ -S "$SSH_AUTH_SOCK" ]; then
-        # `ssh-add -l` exits 2 only when it cannot reach the agent; a live
-        # agent with no keys loaded exits 1. Testing only for success would
-        # treat a live-but-empty agent as dead, killing the socket and starting
-        # a new agent for every new shell. Hence the != 2 test.
-        $NIX_SSH_ADD -l >/dev/null 2>&1
-        if [ $? -ne 2 ]; then
-          return 0
-        fi
-      fi
-
-      [ -e "$SSH_AUTH_SOCK" ] && rm -f "$SSH_AUTH_SOCK"
-
-      $NIX_SSH_AGENT -a "$SSH_AUTH_SOCK" -s >/dev/null
-      chmod 600 "$SSH_AUTH_SOCK"
+      [ -S "$SSH_AUTH_SOCK" ] || /bin/launchctl kickstart -k "gui/$(id -u)/org.nix-community.home.ssh-agent" >/dev/null 2>&1
     }
 
     # Lazy key loading: add each configured key the agent does not hold yet.

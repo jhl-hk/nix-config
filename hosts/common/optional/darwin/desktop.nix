@@ -45,7 +45,7 @@
       # Development Tools
       "1password"
       "arduino-ide"
-      "balenaetcher"
+      "etcher"
       "rustdesk"
       "stats" # System status monitor
       "sublime-text" # Text editor
@@ -114,6 +114,7 @@
       "Line" = 539883307;
       "Texifier - LaTeX Editor" = 458866234;
       "MoneyWiz 2026 Personal Finance" = 1511185140;
+      "Flighty" = 1358823008; # Flight tracker
     };
   };
 }
