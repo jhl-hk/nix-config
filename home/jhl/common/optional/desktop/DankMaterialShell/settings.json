@@ -42,6 +42,10 @@
         {
           "name": "eDP-2",
           "model": "ATNA60DL04-0 "
+        },
+        {
+          "name": "eDP-1",
+          "model": "ATNA60DL04-0 "
         }
       ],
       "showOnLastDisplay": false,
