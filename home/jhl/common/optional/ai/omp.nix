@@ -76,9 +76,11 @@ let
 
     # Choices made in the setup wizard, pinned so every machine matches.
     modelRoles.default = "anthropic/claude-opus-5-5";
+    # Custom role; grants Qwen for per-call subagent models.
+    modelRoles.qwen = "JianyueLab/qwen4-35b-a3b-abliterated";
     # Subagent dispatches may name their model per call (task and eval).
     # Grants come from configured modelRoles, the agent's own frontmatter
-    # model and the parent's live model; no extra roles are set yet.
+    # model and the parent's live model.
     task.perCallModel = "on";
     defaultThinkingLevel = "auto";
     statusLine = {
