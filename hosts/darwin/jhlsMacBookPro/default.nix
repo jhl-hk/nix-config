@@ -42,7 +42,7 @@
   # omniconfig + kubeconfig. Cluster admin happens only on this machine.
   darwinOmni.enable = true;
 
-  darwinHomebrew.casks = ["rex-app"];
+  darwinHomebrew.casks = ["rex-app" "grok-build-app"];
 
   # Rex uses the Homebrew agent started by launchd
   # (home/jhl/common/core/darwin/ssh-agent.nix).
