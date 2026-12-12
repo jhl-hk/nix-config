@@ -15,6 +15,8 @@
     ./common/optional/ai/omp.nix
     # Needs hosts/common/optional/darwin/blender.nix on the system side.
     ./common/optional/ai/blender-mcp.nix
+    # Grok Build: the grok-build-app cask in hosts/darwin/jhlsMacBookPro.
+    ./common/optional/ai/grok.nix
 
     # Needs hosts/common/optional/darwin/omniwm.nix on the system side.
     ./common/optional/desktop/omniwm.nix
