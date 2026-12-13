@@ -196,6 +196,7 @@
         "notchnotch-agents": "notchnotch-agents",
         "sops-nix": "sops-nix",
         "tally": "tally",
+        "wakatime-antigravity": "wakatime-antigravity",
         "wakatime-omp": "wakatime-omp"
       }
     },
@@ -232,6 +233,22 @@
       "original": {
         "owner": "jhl-hk",
         "repo": "tally",
+        "type": "github"
+      }
+    },
+    "wakatime-antigravity": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1788188365,
+        "narHash": "sha256-DpcjikQNsrn6NmJwAnIwM2naHeoM5qYn8KQHa5phzRQ=",
+        "owner": "wakatime",
+        "repo": "antigravity-wakatime",
+        "rev": "463526c52ba95a652929244b80277885f0a76a3a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "wakatime",
+        "repo": "antigravity-wakatime",
         "type": "github"
       }
     },

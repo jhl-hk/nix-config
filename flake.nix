@@ -94,6 +94,13 @@
       flake = false;
     };
 
+    # WakaTime plugin for agy, installed by
+    # home/jhl/common/optional/ai/antigravity.nix.
+    wakatime-antigravity = {
+      url = "github:wakatime/antigravity-wakatime";
+      flake = false;
+    };
+
     # NotchNotch plugins. `notchnotch` is the repo (omp plugin in plugins/omp);
     # `notchnotch-agents` is the signed Agent Detection plugin from the release.
     # Linked on the Macs only by home/jhl/common/optional/ai/omp.nix, for the

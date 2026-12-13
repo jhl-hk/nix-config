@@ -19,6 +19,8 @@
     "hosts/common/optional/darwin/obs.nix"
     "hosts/common/optional/darwin/omniwm.nix"
     "hosts/common/optional/darwin/blender.nix"
+    # Configured by home/jhl/common/optional/ai/antigravity.nix.
+    "hosts/common/optional/darwin/antigravity.nix"
     "hosts/common/optional/common/llm.nix"
     "hosts/common/optional/darwin/cloudflare.nix"
     "hosts/common/optional/darwin/wakatime.nix"
