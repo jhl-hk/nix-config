@@ -199,6 +199,13 @@ in {
       #    once.
       language_models.openai_compatible = generatedProviders;
 
+      # omp as an external agent over ACP (Agent Client Protocol, stdio).
+      agent_servers.omp = {
+        type = "custom";
+        command = "omp";
+        args = ["acp"];
+      };
+
       agent =
         {
           dock = "left";
