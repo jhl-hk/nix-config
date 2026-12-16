@@ -18,6 +18,7 @@
     ./common/optional/desktop/fcitx5.nix
     ./common/optional/desktop/niri.nix
     ./common/optional/editors/zed.nix
+    ./common/optional/shell/authorized-keys.nix
 
     # The distro's nix package owns /etc/nix/nix.conf; flakes are enabled
     # through ~/.config/nix/nix.conf instead.

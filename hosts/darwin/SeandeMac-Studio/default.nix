@@ -14,6 +14,7 @@
     "hosts/common/optional/darwin/cloudflare.nix"
     "hosts/common/optional/darwin/wakatime.nix"
     "hosts/common/optional/darwin/tally.nix"
+    "hosts/common/optional/darwin/ssh-server.nix"
   ];
 
   hostSpec = {

@@ -19,6 +19,7 @@
     "hosts/common/optional/darwin/obs.nix"
     "hosts/common/optional/darwin/omniwm.nix"
     "hosts/common/optional/darwin/blender.nix"
+    "hosts/common/optional/darwin/ssh-server.nix"
     # Configured by home/jhl/common/optional/ai/antigravity.nix.
     "hosts/common/optional/darwin/antigravity.nix"
     "hosts/common/optional/common/llm.nix"
