@@ -652,3 +652,7 @@ include "dms/input.kdl"
 // Must stay after dms/input.kdl: niri replaces a pointing-device section
 // from a later include instead of merging it.
 include optional=true "local/touchpad.kdl"
+
+// Per-machine keyboard override (git-ignored). jhlsTokyoDesktop uses it to
+// drop the Colemak variant: its Moonlander already sends Colemak.
+include optional=true "local/keyboard.kdl"

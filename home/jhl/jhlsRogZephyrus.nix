@@ -16,6 +16,7 @@
     ./common/optional/ai/omp.nix
     ./common/optional/desktop/DankMaterialShell.nix
     ./common/optional/desktop/fcitx5.nix
+    ./common/optional/desktop/keymapp.nix
     ./common/optional/desktop/niri.nix
     ./common/optional/editors/zed.nix
     ./common/optional/shell/authorized-keys.nix
