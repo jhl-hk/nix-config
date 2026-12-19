@@ -11,11 +11,15 @@
   # nyxr captures system audio from its own PipeWire sink, which asks for a
   # 480-frame quantum. A stream with a lower latency lowers the graph quantum;
   # each switch drops frames in nyxr's capture, heard as clicks on the HomePod.
-  # A 512 floor keeps the quantum fixed while nyxr runs.
+  # Forcing the quantum on nyxr's sink fixes it for that graph only; other
+  # outputs keep their own latency.
   xdg.configFile."pipewire/pipewire.conf.d/10-homepod-quantum.conf".text = ''
-    context.properties = {
-      default.clock.min-quantum = 512
-    }
+    node.rules = [
+      {
+        matches = [ { node.name = "nyx_refrain_airplay" } ]
+        actions = { update-props = { node.force-quantum = 512 } }
+      }
+    ]
   '';
 
   systemd.user.services.homepod = {
